@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Game Details – Yono All Games Download 2027</title>
+<meta id="meta-desc" name="description" content="Detailed game specifications, MB size, version, bonus estimate, invite code, and download link.">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+:root{color-scheme:light;--ink:#172033;--muted:#6b7280;--line:#e5e7eb;--card:#f8fafc;--brand:#1d4ed8}
+*{box-sizing:border-box}
+html{font-family:Arial,Helvetica,sans-serif;background:#fff;color:var(--ink)}
+body{margin:0;background:#fff}
+.page{max-width:920px;margin:0 auto;padding:14px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.back{text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px}
+.hero{display:flex;gap:16px;align-items:center;margin:18px 0;flex-wrap:wrap}
+.icon{width:92px;height:92px;border-radius:22px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#eef2ff,#dbeafe);border:1px solid #e2e8f0;position:relative;font-weight:800;font-size:24px;color:#2455a4;flex-shrink:0}
+.icon img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;background:#fff}
+.icon img.low-res{object-fit:contain;padding:18%}
+.hero-info h1{margin:0;font-size:clamp(22px,4.5vw,32px)}
+.hero-info p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:16px 0}
+.spec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.spec span{display:block;font-size:12px;color:var(--muted)}
+.spec strong{display:block;font-size:17px;margin-top:4px}
+.cta-box{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 18px;border-radius:12px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-copy{background:#eef2ff;color:var(--brand);border:1px solid #c7d2fe}
+.section{border-top:1px solid var(--line);padding:16px 0}
+.section h2{margin:0 0 8px;font-size:18px}
+.section p,.section li{color:#374151;font-size:14px;line-height:1.65}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tag{background:#f3f4f6;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12px;color:#374151}
+.note{font-size:12px;color:var(--muted);margin-top:6px}
+.privacy{border-top:1px solid var(--line);margin-top:14px;padding:14px 0 22px;color:#606b7b;font-size:12px;line-height:1.65}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="index.html">← All Games</a>
+    <span id="badge" style="font-size:12px;color:#6b7280">Directory #—</span>
+  </div>
+
+  <main id="content"></main>
+
+  <footer class="privacy">
+    <strong>Disclaimer &amp; Responsible Play (18+):</strong> Listed MB size, version, and ₹100–₹500 login bonus values are sample estimates until verified against the publisher's current APK. Some apps may involve real-money play. Only participate if you are 18+ and permitted under your state and local laws (including restrictions in states such as Gujarat).
+  </footer>
+</div>
+
+<script src="games-data.js"></script>
+<script>
+const params = new URLSearchParams(window.location.search);
+const slug = params.get('slug') || '';
+const game = GAMES.find(g => g.slug === slug) || GAMES[0];
+
+function esc(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+document.title = `${game.name} APK Download (${game.version}) – Bonus, Size & Invite Code`;
+document.getElementById('meta-desc').setAttribute(
+  'content',
+  `${game.name} (${game.category}) overview: estimated ${game.mbSize} size, ${game.version}, up to ₹${game.bonus} login bonus estimate, invite code ${game.code || 'N/A'}, and direct link.`
+);
+document.getElementById('badge').textContent = `Directory #${game.num} • ${game.category}`;
+
+const sources = logoSources(game);
+const first = sources[0] || '';
+const sourceJson = JSON.stringify(sources)
+  .replace(/&/g, '\\u0026')
+  .replace(/</g, '\\u003c')
+  .replace(/>/g, '\\u003e')
+  .replace(/'/g, '\\u0027');
+
+const safeUrl = /^https?:\/\//i.test(game.url) ? game.url : '#';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: game.name,
+  applicationCategory: 'GameApplication',
+  operatingSystem: 'Android',
+  softwareVersion: game.version,
+  fileSize: game.mbSize
+};
+const ld = document.createElement('script');
+ld.type = 'application/ld+json';
+ld.textContent = JSON.stringify(schema);
+document.head.appendChild(ld);
+
+document.getElementById('content').innerHTML = `
+  <section class="hero">
+    <span class="icon">${initials(game.name)}${first ? `<img src="${first}" data-sources='${sourceJson}' data-index="0" alt="${esc(game.name)} logo" referrerpolicy="no-referrer" onload="logoLoaded(this)" onerror="tryLogo(this,Number(this.dataset.index||0)+1)">` : ''}</span>
+    <div class="hero-info">
+      <h1>${esc(game.name)} Download &amp; Full Info</h1>
+      <p>Category: ${esc(game.category)} • Listed in All Yono Games 2027 Directory</p>
+    </div>
+  </section>
+
+  <section class="specs" aria-label="App specifications">
+    <div class="spec"><span>Estimated APK Size</span><strong>${esc(game.mbSize)}</strong></div>
+    <div class="spec"><span>Listed Version</span><strong>${esc(game.version)}</strong></div>
+    <div class="spec"><span>Login Bonus (Est.)</span><strong>₹${game.bonus}</strong></div>
+    <div class="spec"><span>Invite / PID Code</span><strong>${esc(game.code || 'Not Required')}</strong></div>
+  </section>
+
+  <div class="cta-box">
+    <a class="btn btn-primary" href="${esc(safeUrl)}" target="_blank" rel="sponsored noopener noreferrer">Open ${esc(game.name)} Link</a>
+    ${game.code ? `<button class="btn btn-copy" type="button" id="copy-btn">Copy Invite Code</button>` : ''}
+  </div>
+  <p class="note">Note: Verify APK permissions, file hash, and current bonus terms on the destination page before installing.</p>
+
+  <section class="section">
+    <h2>About ${esc(game.name)} (${esc(game.category)})</h2>
+    <p>${esc(game.name)} is tracked under entry #${game.num} in the Yono All Games directory. Players searching for ${esc(game.name)} APK download details typically check package size (${esc(game.mbSize)}), release build (${esc(game.version)}), sign-up reward rules (listed estimate: ₹${game.bonus}), and whether a referral code is active during registration.</p>
+    <p>Before installing any third-party Android package outside Google Play, confirm Android version compatibility, check requested device permissions, and review deposit or withdrawal rules if real-money tables are offered.</p>
+  </section>
+
+  <section class="section">
+    <h2>How to Check &amp; Install ${esc(game.name)}</h2>
+    <ol>
+      <li>Tap <strong>Open ${esc(game.name)} Link</strong> above to inspect the publisher page.</li>
+      <li>Compare the downloaded APK size and build number with your device's free storage.</li>
+      <li>Complete account sign-up and enter invite code <strong>${esc(game.code || 'N/A')}</strong> only if prompted.</li>
+      <li>Review bonus wagering terms before depositing any money.</li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>Related Search Topics for ${esc(game.name)}</h2>
+    <div class="tags">
+      ${game.keywords.map(k => `<span class="tag">${esc(k)}</span>`).join('')}
+    </div>
+  </section>
+`;
+
+const copyBtn = document.getElementById('copy-btn');
+if (copyBtn) {
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(game.code);
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => (copyBtn.textContent = 'Copy Invite Code'), 1500);
+    } catch {
+      copyBtn.textContent = game.code;
+    }
+  });
+}
+</script>
+</body>
+</html>
