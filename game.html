@@ -3,53 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#b8ffab">
 <title>Game Details – Yono All Games Download 2027</title>
-<meta id="meta-desc" name="description" content="Detailed game specifications, MB size, version, bonus estimate, invite code, and download link.">
+<meta id="meta-desc" name="description" content="Detailed game specifications, MB size, version, bonus estimate, downloads, and download link.">
 <meta name="robots" content="index,follow">
 <link rel="icon" type="image/png" href="logo.png">
 <style>
-:root{color-scheme:light;--ink:#172033;--muted:#6b7280;--line:#e5e7eb;--card:#f8fafc;--brand:#1d4ed8}
+:root{color-scheme:light;--neon:#39FF14;--ink:#0b1f0b;--muted:#1f441f;--line:rgba(11,31,11,.16);--dl:#16a34a;--dl-dark:#15803d}
 *{box-sizing:border-box}
-html{font-family:Arial,Helvetica,sans-serif;background:#fff;color:var(--ink)}
-body{margin:0;background:#fff}
-.page{max-width:920px;margin:0 auto;padding:14px}
-.topbar{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.back{text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px}
-.hero{display:flex;gap:16px;align-items:center;margin:18px 0;flex-wrap:wrap}
-.icon{width:92px;height:92px;border-radius:22px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#eef2ff,#dbeafe);border:1px solid #e2e8f0;position:relative;font-weight:800;font-size:24px;color:#2455a4;flex-shrink:0}
+html{font-family:Arial,Helvetica,sans-serif;background:#eaffE6;color:var(--ink)}
+body{margin:0;background:linear-gradient(180deg,rgba(57,255,20,.26),rgba(57,255,20,.16));position:relative;min-height:100vh;overflow-x:hidden}
+
+.bg-slides{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-slide{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;opacity:0;filter:blur(3px) saturate(.92);animation:slideShow 14s infinite ease-in-out}
+.bg-slide.s2{animation-delay:7s}
+@keyframes slideShow{
+  0%{opacity:0;transform:scale(1)}
+  12%{opacity:.22}
+  45%{opacity:.22;transform:scale(1.06)}
+  58%{opacity:0;transform:scale(1.08)}
+  100%{opacity:0}
+}
+.bg-tint{position:fixed;inset:0;z-index:1;pointer-events:none;background:rgba(57,255,20,.22)}
+.bg-logos{position:fixed;inset:-14px;z-index:2;display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;padding:8px;pointer-events:none;overflow:hidden;opacity:.13;filter:blur(3px)}
+.bg-logos img{width:100%;aspect-ratio:1/1;border-radius:10px;object-fit:cover;display:block}
+
+.page{position:relative;z-index:3;max-width:920px;margin:0 auto;padding:14px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.88);border:1px solid rgba(57,255,20,.45);box-shadow:0 3px 10px rgba(0,0,0,.07)}
+.back{text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.hero{display:flex;gap:16px;align-items:center;margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,255,255,.9);border:1px solid rgba(57,255,20,.48);box-shadow:0 3px 10px rgba(0,0,0,.08);flex-wrap:wrap}
+.icon{width:92px;height:92px;border-radius:22px;overflow:hidden;display:grid;place-items:center;background:#eef8ec;border:1px solid rgba(11,31,11,.12);position:relative;font-weight:800;font-size:24px;color:#14532d;flex-shrink:0}
 .icon img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;background:#fff}
 .icon img.low-res{object-fit:contain;padding:18%}
-.hero-info h1{margin:0;font-size:clamp(22px,4.5vw,32px)}
-.hero-info p{margin:6px 0 0;color:var(--muted);font-size:14px}
-.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:16px 0}
-.spec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.hero-info h1{margin:0;font-size:clamp(22px,4.5vw,32px);color:var(--ink)}
+.hero-info p{margin:6px 0 0;color:var(--muted);font-size:14px;font-weight:600}
+
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0}
+.spec{background:rgba(255,255,255,.92);border:1px solid rgba(57,255,20,.48);border-radius:12px;padding:12px;box-shadow:0 3px 10px rgba(0,0,0,.06)}
 .spec span{display:block;font-size:12px;color:var(--muted)}
-.spec strong{display:block;font-size:17px;margin-top:4px}
-.cta-box{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 18px;border-radius:12px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:15px}
-.btn-primary{background:var(--brand);color:#fff}
-.btn-copy{background:#eef2ff;color:var(--brand);border:1px solid #c7d2fe}
-.section{border-top:1px solid var(--line);padding:16px 0}
-.section h2{margin:0 0 8px;font-size:18px}
-.section p,.section li{color:#374151;font-size:14px;line-height:1.65}
+.spec strong{display:block;font-size:17px;margin-top:4px;color:var(--ink)}
+
+.cta-box{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 6px}
+.btn-download{display:inline-flex;align-items:center;justify-content:center;padding:14px 32px;border-radius:12px;font-weight:800;letter-spacing:.6px;text-decoration:none;border:0;cursor:pointer;font-size:16px;background:var(--dl);color:#fff;box-shadow:0 4px 14px rgba(22,163,74,.38);transition:transform .12s ease,background .15s ease}
+.btn-download:hover{background:var(--dl-dark)}
+.btn-download:active{transform:scale(.96)}
+
+.section{margin-top:14px;padding:16px;border-radius:14px;background:rgba(255,255,255,.88);border:1px solid var(--line)}
+.section h2{margin:0 0 8px;font-size:18px;color:var(--ink)}
+.section p,.section li{color:#1f381f;font-size:14px;line-height:1.65}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.tag{background:#f3f4f6;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12px;color:#374151}
-.note{font-size:12px;color:var(--muted);margin-top:6px}
-.privacy{border-top:1px solid var(--line);margin-top:14px;padding:14px 0 22px;color:#606b7b;font-size:12px;line-height:1.65}
+.tag{background:#f1fbf0;border:1px solid rgba(22,163,74,.25);border-radius:999px;padding:6px 11px;font-size:12px;color:#143814}
+.note{font-size:12px;color:var(--muted);margin:6px 2px 0;font-weight:600}
+.privacy{margin:14px 0 22px;padding:14px 12px;border-radius:12px;background:rgba(255,255,255,.84);border:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.65}
+
+.coin-layer{position:fixed;inset:0;z-index:45;pointer-events:none;overflow:hidden}
+.coin{position:fixed;width:var(--sz,13px);height:var(--sz,13px);border-radius:50%;background:radial-gradient(circle at 32% 28%,#fffde7,#fef08a 38%,#facc15 68%,#ca8a04);border:1px solid #fef9c3;box-shadow:0 0 6px #fef08a,0 0 14px rgba(250,204,21,.95),0 0 24px rgba(234,179,8,.65);display:grid;place-items:center;font-size:var(--fs,8px);font-weight:900;line-height:1;color:#713f12;will-change:transform,opacity;animation:coinFly var(--dur,760ms) cubic-bezier(.16,.84,.44,1) forwards}
+@keyframes coinFly{
+  0%{transform:translate(0,0) scale(.55) rotate(0deg);opacity:1}
+  45%{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(210deg);opacity:1}
+  100%{transform:translate(calc(var(--dx) * 1.25),calc(var(--dy) + 42px)) scale(.4) rotate(420deg);opacity:0}
+}
+.blast-ring{position:fixed;width:24px;height:24px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,253,231,.94),rgba(254,240,138,.58) 45%,rgba(250,204,21,0) 75%);box-shadow:0 0 22px #fef08a,0 0 42px rgba(250,204,21,.88);transform:translate(-50%,-50%) scale(.3);animation:blastPulse 520ms ease-out forwards}
+@keyframes blastPulse{
+  0%{transform:translate(-50%,-50%) scale(.25);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(6.2);opacity:0}
+}
 </style>
 </head>
 <body>
+<div class="bg-slides" aria-hidden="true">
+  <img class="bg-slide s1" src="bg-slide-1.png" alt="" onerror="this.style.display='none'">
+  <img class="bg-slide s2" src="bg-slide-2.png" alt="" onerror="this.style.display='none'">
+</div>
+<div class="bg-tint" aria-hidden="true"></div>
+<div class="bg-logos" id="bg-logos" aria-hidden="true"></div>
+<div class="coin-layer" id="coin-layer" aria-hidden="true"></div>
+
 <div class="page">
   <div class="topbar">
     <a class="back" href="index.html">← All Games</a>
-    <span id="badge" style="font-size:12px;color:#6b7280">Directory #—</span>
+    <span id="badge" style="font-size:12px;color:#1f441f;font-weight:700">Directory #—</span>
   </div>
 
   <main id="content"></main>
 
   <footer class="privacy">
-    <strong>Disclaimer &amp; Responsible Play (18+):</strong> Listed MB size, version, and ₹100–₹500 login bonus values are sample estimates until verified against the publisher's current APK. Some apps may involve real-money play. Only participate if you are 18+ and permitted under your state and local laws (including restrictions in states such as Gujarat).
+    <strong>Disclaimer &amp; Responsible Play (18+):</strong> Listed MB size, version, download count, and ₹100–₹500 login bonus values are sample estimates until verified against the publisher's current APK. Some apps may involve real-money play. Only participate if you are 18+ and permitted under your state and local laws (including restrictions in states such as Gujarat).
   </footer>
 </div>
 
@@ -58,6 +97,8 @@ body{margin:0;background:#fff}
 const params = new URLSearchParams(window.location.search);
 const slug = params.get('slug') || '';
 const game = GAMES.find(g => g.slug === slug) || GAMES[0];
+const bgLogos = document.getElementById('bg-logos');
+const coinLayer = document.getElementById('coin-layer');
 
 function esc(str) {
   return String(str)
@@ -67,21 +108,41 @@ function esc(str) {
     .replace(/"/g, '&quot;');
 }
 
-document.title = `${game.name} APK Download (${game.version}) – Bonus, Size & Invite Code`;
+function encodeSources(sources) {
+  return JSON.stringify(sources)
+    .replace(/&/g, '\\u0026')
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/'/g, '\\u0027');
+}
+
+function getDownloadsCount(g) {
+  const hash = ((g.num * 2654435761) >>> 0) + g.name.length * 9173;
+  const count = 10032 + (hash % 184960);
+  return count.toLocaleString('en-IN');
+}
+
+function renderBgLogos() {
+  const repeated = [...GAMES, ...GAMES];
+  bgLogos.innerHTML = repeated.map(g => {
+    const sources = logoSources(g);
+    const first = sources[0] || '';
+    if (!first) return '';
+    return `<img src="${first}" data-sources='${encodeSources(sources)}' data-index="0" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="const s=JSON.parse(this.dataset.sources||'[]');const n=Number(this.dataset.index||0)+1;if(n>=s.length){this.remove();}else{this.dataset.index=String(n);this.src=s[n];}">`;
+  }).join('');
+}
+
+const downloadsText = getDownloadsCount(game);
+
+document.title = `${game.name} APK Download (${game.version}) – Bonus, Size & Downloads`;
 document.getElementById('meta-desc').setAttribute(
   'content',
-  `${game.name} (${game.category}) overview: estimated ${game.mbSize} size, ${game.version}, up to ₹${game.bonus} login bonus estimate, invite code ${game.code || 'N/A'}, and direct link.`
+  `${game.name} (${game.category}) overview: estimated ${game.mbSize} size, ${game.version}, up to ₹${game.bonus} login bonus estimate, ${downloadsText} estimated downloads, and direct link.`
 );
 document.getElementById('badge').textContent = `Directory #${game.num} • ${game.category}`;
 
 const sources = logoSources(game);
 const first = sources[0] || '';
-const sourceJson = JSON.stringify(sources)
-  .replace(/&/g, '\\u0026')
-  .replace(/</g, '\\u003c')
-  .replace(/>/g, '\\u003e')
-  .replace(/'/g, '\\u0027');
-
 const safeUrl = /^https?:\/\//i.test(game.url) ? game.url : '#';
 
 const schema = {
@@ -100,7 +161,7 @@ document.head.appendChild(ld);
 
 document.getElementById('content').innerHTML = `
   <section class="hero">
-    <span class="icon">${initials(game.name)}${first ? `<img src="${first}" data-sources='${sourceJson}' data-index="0" alt="${esc(game.name)} logo" referrerpolicy="no-referrer" onload="logoLoaded(this)" onerror="tryLogo(this,Number(this.dataset.index||0)+1)">` : ''}</span>
+    <span class="icon">${initials(game.name)}${first ? `<img src="${first}" data-sources='${encodeSources(sources)}' data-index="0" alt="${esc(game.name)} logo" referrerpolicy="no-referrer" onload="logoLoaded(this)" onerror="tryLogo(this,Number(this.dataset.index||0)+1)">` : ''}</span>
     <div class="hero-info">
       <h1>${esc(game.name)} Download &amp; Full Info</h1>
       <p>Category: ${esc(game.category)} • Listed in All Yono Games 2027 Directory</p>
@@ -111,28 +172,26 @@ document.getElementById('content').innerHTML = `
     <div class="spec"><span>Estimated APK Size</span><strong>${esc(game.mbSize)}</strong></div>
     <div class="spec"><span>Listed Version</span><strong>${esc(game.version)}</strong></div>
     <div class="spec"><span>Login Bonus (Est.)</span><strong>₹${game.bonus}</strong></div>
-    <div class="spec"><span>Invite / PID Code</span><strong>${esc(game.code || 'Not Required')}</strong></div>
+    <div class="spec"><span>Downloads</span><strong>${esc(downloadsText)}</strong></div>
   </section>
 
   <div class="cta-box">
-    <a class="btn btn-primary" href="${esc(safeUrl)}" target="_blank" rel="sponsored noopener noreferrer">Open ${esc(game.name)} Link</a>
-    ${game.code ? `<button class="btn btn-copy" type="button" id="copy-btn">Copy Invite Code</button>` : ''}
+    <a class="btn-download" href="${esc(safeUrl)}" target="_blank" rel="sponsored noopener noreferrer">DOWNLOAD</a>
   </div>
   <p class="note">Note: Verify APK permissions, file hash, and current bonus terms on the destination page before installing.</p>
 
   <section class="section">
     <h2>About ${esc(game.name)} (${esc(game.category)})</h2>
-    <p>${esc(game.name)} is tracked under entry #${game.num} in the Yono All Games directory. Players searching for ${esc(game.name)} APK download details typically check package size (${esc(game.mbSize)}), release build (${esc(game.version)}), sign-up reward rules (listed estimate: ₹${game.bonus}), and whether a referral code is active during registration.</p>
+    <p>${esc(game.name)} is tracked under entry #${game.num} in the Yono All Games directory. Players searching for ${esc(game.name)} APK download details typically check package size (${esc(game.mbSize)}), release build (${esc(game.version)}), sign-up reward rules (listed estimate: ₹${game.bonus}), and listed download activity (${esc(downloadsText)}).</p>
     <p>Before installing any third-party Android package outside Google Play, confirm Android version compatibility, check requested device permissions, and review deposit or withdrawal rules if real-money tables are offered.</p>
   </section>
 
   <section class="section">
     <h2>How to Check &amp; Install ${esc(game.name)}</h2>
     <ol>
-      <li>Tap <strong>Open ${esc(game.name)} Link</strong> above to inspect the publisher page.</li>
+      <li>Tap <strong>DOWNLOAD</strong> above to open the publisher page.</li>
       <li>Compare the downloaded APK size and build number with your device's free storage.</li>
-      <li>Complete account sign-up and enter invite code <strong>${esc(game.code || 'N/A')}</strong> only if prompted.</li>
-      <li>Review bonus wagering terms before depositing any money.</li>
+      <li>Complete account sign-up and review bonus terms before depositing any money.</li>
     </ol>
   </section>
 
@@ -144,18 +203,72 @@ document.getElementById('content').innerHTML = `
   </section>
 `;
 
-const copyBtn = document.getElementById('copy-btn');
-if (copyBtn) {
-  copyBtn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(game.code);
-      copyBtn.textContent = 'Copied!';
-      setTimeout(() => (copyBtn.textContent = 'Copy Invite Code'), 1500);
-    } catch {
-      copyBtn.textContent = game.code;
-    }
-  });
+function spawnCoins(x, y, count = 2, spread = 24, isBlast = false) {
+  if (isBlast) {
+    const ring = document.createElement('span');
+    ring.className = 'blast-ring';
+    ring.style.left = `${x}px`;
+    ring.style.top = `${y}px`;
+    coinLayer.appendChild(ring);
+    setTimeout(() => ring.remove(), 540);
+  }
+
+  for (let i = 0; i < count; i++) {
+    const c = document.createElement('span');
+    c.className = 'coin';
+    const sz = 11 + Math.round(Math.random() * 4);
+    c.style.setProperty('--sz', `${sz}px`);
+    c.style.setProperty('--fs', `${Math.max(7, Math.round(sz * 0.62))}px`);
+    c.textContent = '$';
+    const angle = isBlast
+      ? (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3
+      : Math.random() * Math.PI * 2;
+    const minDist = isBlast ? 28 : 8;
+    const dist = minDist + Math.random() * spread;
+    const dur = (isBlast ? 660 : 580) + Math.round(Math.random() * 220);
+    c.style.left = `${x - sz / 2}px`;
+    c.style.top = `${y - sz / 2}px`;
+    c.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+    c.style.setProperty('--dy', `${Math.sin(angle) * dist - (isBlast ? 26 : 22)}px`);
+    c.style.setProperty('--dur', `${dur}ms`);
+    coinLayer.appendChild(c);
+    setTimeout(() => c.remove(), dur + 60);
+  }
 }
+
+let holdTimer = null;
+let holdX = 0;
+let holdY = 0;
+
+function stopHold() {
+  if (holdTimer) {
+    clearInterval(holdTimer);
+    holdTimer = null;
+  }
+}
+
+document.addEventListener('pointerdown', (e) => {
+  holdX = e.clientX;
+  holdY = e.clientY;
+  stopHold();
+  spawnCoins(holdX, holdY, 2, 22, false);
+  holdTimer = setInterval(() => {
+    spawnCoins(holdX, holdY, 2, 22, false);
+  }, 140);
+}, { passive: true });
+
+document.addEventListener('pointerup', stopHold, { passive: true });
+document.addEventListener('pointercancel', stopHold, { passive: true });
+window.addEventListener('blur', stopHold);
+
+document.addEventListener('click', (e) => {
+  const cx = e.clientX || window.innerWidth / 2;
+  const cy = e.clientY || window.innerHeight / 2;
+  stopHold();
+  spawnCoins(cx, cy, 28, 105, true);
+});
+
+renderBgLogos();
 </script>
 </body>
 </html>
