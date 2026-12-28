@@ -102,17 +102,17 @@ body{margin:0;background:linear-gradient(180deg,rgba(57,255,20,.26),rgba(57,255,
 }
 
 .coin-layer{position:fixed;inset:0;z-index:45;pointer-events:none;overflow:hidden}
-.coin{position:fixed;width:var(--sz,13px);height:var(--sz,13px);border-radius:50%;background:radial-gradient(circle at 32% 28%,#fffde7,#fef08a 38%,#facc15 68%,#ca8a04);border:1px solid #fef9c3;box-shadow:0 0 6px #fef08a,0 0 14px rgba(250,204,21,.95),0 0 24px rgba(234,179,8,.65);display:grid;place-items:center;font-size:8px;font-weight:900;line-height:1;color:#713f12;will-change:transform,opacity;animation:coinFly var(--dur,780ms) cubic-bezier(.16,.84,.44,1) forwards}
+.coin{position:fixed;width:var(--sz,13px);height:var(--sz,13px);border-radius:50%;background:radial-gradient(circle at 32% 28%,#fffde7,#fef08a 38%,#facc15 68%,#ca8a04);border:1px solid #fef9c3;box-shadow:0 0 6px #fef08a,0 0 14px rgba(250,204,21,.95),0 0 24px rgba(234,179,8,.65);display:grid;place-items:center;font-size:var(--fs,8px);font-weight:900;line-height:1;color:#713f12;will-change:transform,opacity;animation:coinFly var(--dur,760ms) cubic-bezier(.16,.84,.44,1) forwards}
 @keyframes coinFly{
   0%{transform:translate(0,0) scale(.55) rotate(0deg);opacity:1}
-  45%{transform:translate(var(--dx),var(--dy)) scale(1.12) rotate(210deg);opacity:1}
-  100%{transform:translate(calc(var(--dx) * 1.28),calc(var(--dy) + 46px)) scale(.4) rotate(420deg);opacity:0}
+  45%{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(210deg);opacity:1}
+  100%{transform:translate(calc(var(--dx) * 1.25),calc(var(--dy) + 42px)) scale(.4) rotate(420deg);opacity:0}
 }
 
-.blast-ring{position:fixed;width:24px;height:24px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,253,231,.92),rgba(254,240,138,.55) 45%,rgba(250,204,21,0) 75%);box-shadow:0 0 22px #fef08a,0 0 42px rgba(250,204,21,.85);transform:translate(-50%,-50%) scale(.3);animation:blastPulse var(--rdur,460ms) ease-out forwards}
+.blast-ring{position:fixed;width:24px;height:24px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,253,231,.94),rgba(254,240,138,.58) 45%,rgba(250,204,21,0) 75%);box-shadow:0 0 22px #fef08a,0 0 42px rgba(250,204,21,.88);transform:translate(-50%,-50%) scale(.3);animation:blastPulse 520ms ease-out forwards}
 @keyframes blastPulse{
   0%{transform:translate(-50%,-50%) scale(.25);opacity:1}
-  100%{transform:translate(-50%,-50%) scale(var(--rscale,4.8));opacity:0}
+  100%{transform:translate(-50%,-50%) scale(6.2);opacity:0}
 }
 
 @media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 14px}.page{padding:16px}.icon{max-width:170px}.site-logo{width:86px;height:86px}}
@@ -198,34 +198,33 @@ function render() {
   grid.style.display = list.length ? 'grid' : 'none';
 }
 
-function spawnCoins(x, y, count = 5, spread = 42, isBlast = false) {
+function spawnCoins(x, y, count = 2, spread = 24, isBlast = false) {
   if (isBlast) {
     const ring = document.createElement('span');
     ring.className = 'blast-ring';
     ring.style.left = `${x}px`;
     ring.style.top = `${y}px`;
-    ring.style.setProperty('--rscale', count >= 20 ? '6.2' : '4.4');
-    ring.style.setProperty('--rdur', count >= 20 ? '520ms' : '420ms');
     coinLayer.appendChild(ring);
-    setTimeout(() => ring.remove(), 550);
+    setTimeout(() => ring.remove(), 540);
   }
 
   for (let i = 0; i < count; i++) {
     const c = document.createElement('span');
     c.className = 'coin';
-    const sz = 9 + Math.round(Math.random() * 6);
+    const sz = 11 + Math.round(Math.random() * 4);
     c.style.setProperty('--sz', `${sz}px`);
-    if (sz >= 13) c.textContent = '$';
+    c.style.setProperty('--fs', `${Math.max(7, Math.round(sz * 0.62))}px`);
+    c.textContent = '$';
     const angle = isBlast
-      ? (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35
+      ? (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3
       : Math.random() * Math.PI * 2;
-    const minDist = isBlast ? 26 : 12;
+    const minDist = isBlast ? 28 : 8;
     const dist = minDist + Math.random() * spread;
-    const dur = (isBlast ? 620 : 540) + Math.round(Math.random() * 260);
+    const dur = (isBlast ? 660 : 580) + Math.round(Math.random() * 220);
     c.style.left = `${x - sz / 2}px`;
     c.style.top = `${y - sz / 2}px`;
     c.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-    c.style.setProperty('--dy', `${Math.sin(angle) * dist - (isBlast ? 26 : 28)}px`);
+    c.style.setProperty('--dy', `${Math.sin(angle) * dist - (isBlast ? 26 : 22)}px`);
     c.style.setProperty('--dur', `${dur}ms`);
     coinLayer.appendChild(c);
     setTimeout(() => c.remove(), dur + 60);
@@ -249,47 +248,32 @@ function stopHold() {
 document.addEventListener('pointerdown', (e) => {
   holdX = e.clientX;
   holdY = e.clientY;
-  spawnCoins(holdX, holdY, 14, 68, true);
   stopHold();
+  spawnCoins(holdX, holdY, 2, 22, false);
   holdTimer = setInterval(() => {
-    spawnCoins(holdX, holdY, 4, 34, false);
-  }, 65);
-}, { passive: true });
-
-document.addEventListener('pointermove', (e) => {
-  if (!holdTimer) return;
-  holdX = e.clientX;
-  holdY = e.clientY;
+    spawnCoins(holdX, holdY, 2, 22, false);
+  }, 140);
 }, { passive: true });
 
 document.addEventListener('pointerup', stopHold, { passive: true });
 document.addEventListener('pointercancel', stopHold, { passive: true });
 window.addEventListener('blur', stopHold);
 
-grid.addEventListener('click', (e) => {
+document.addEventListener('click', (e) => {
   const card = e.target.closest('a.game');
-  if (!card || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-  e.preventDefault();
-  const rect = card.getBoundingClientRect();
-  const cx = e.clientX || rect.left + rect.width / 2;
-  const cy = e.clientY || rect.top + rect.height / 2;
-  spawnCoins(cx, cy, 22, 95, true);
+  const cx = e.clientX || window.innerWidth / 2;
+  const cy = e.clientY || window.innerHeight / 2;
   stopHold();
-  const href = card.getAttribute('href');
-  setTimeout(() => {
-    window.location.href = href;
-  }, 240);
-});
+  spawnCoins(cx, cy, 28, 105, true);
 
-let lastScrollCoin = 0;
-window.addEventListener('scroll', () => {
-  const now = Date.now();
-  if (now - lastScrollCoin < 160) return;
-  lastScrollCoin = now;
-  const rx = 40 + Math.random() * (window.innerWidth - 80);
-  const ry = 100 + Math.random() * (window.innerHeight - 180);
-  spawnCoins(rx, ry, 3, 30, false);
-}, { passive: true });
+  if (card && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+    e.preventDefault();
+    const href = card.getAttribute('href');
+    setTimeout(() => {
+      window.location.href = href;
+    }, 260);
+  }
+});
 
 renderBgLogos();
 search.addEventListener('input', render);
