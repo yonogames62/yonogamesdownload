@@ -1,18 +1,18 @@
 const GAMES = [
-  {"num": 1, "name": "777 game", "url": "https://777game9.com", "code": "H536Q69N9G8"},
+  {"num": 1, "name": "777 game", "url": "https://777game9.com", "code": "H536Q69N9G8", "fallbackLogo": "https://777game9.com"},
   {"num": 2, "name": "101 z", "url": "https://101z5.com", "code": "398XENEJ48P"},
   {"num": 3, "name": "Yes spin", "url": "https://dhanwingame.com", "code": "47TFWGAEVPL"},
   {"num": 4, "name": "Win rummy", "url": "https://winrummy41.com", "code": "8JTX23569AR"},
   {"num": 5, "name": "Top rummy", "url": "https://toprummy8.com", "code": "7K9REE1A6Z5"},
-  {"num": 6, "name": "Rummy zip", "url": "https://cloudfront.net", "code": ""},
-  {"num": 7, "name": "Rummy ludo", "url": "http://cloudfront.net", "code": ""},
+  {"num": 6, "name": "Rummy zip", "url": "https://cloudfront.net", "code": "", "fallbackLogo": "logos/6-rummy-zip.png"},
+  {"num": 7, "name": "Rummy ludo", "url": "http://cloudfront.net", "code": "", "fallbackLogo": "logos/7-rummy-ludo.png"},
   {"num": 8, "name": "Rummy 77", "url": "http://rummy77e.vip", "code": "F3VGACPRXCX"},
   {"num": 9, "name": "Rumble rummy", "url": "https://rumblerummy4.cc", "code": "UC0D6GM3T6H"},
   {"num": 10, "name": "Ok Rummy", "url": "https://okrummy35.com", "code": "H2GBWDKA81R"},
-  {"num": 11, "name": "Mqm bet", "url": "https://5mqmshare.vip", "code": "PID: 346712245"},
+  {"num": 11, "name": "Mqm bet", "url": "https://5mqmshare.vip", "code": "PID: 346712245", "fallbackLogo": "https://5mqmshare.vip"},
   {"num": 12, "name": "Max rummy", "url": "https://maxrummy44.com", "code": "QUMJNQFV25K"},
   {"num": 13, "name": "Maha games", "url": "https://mahagames-3.com", "code": "S3M2YYU79LB"},
-  {"num": 14, "name": "Love rummy", "url": "https://cloudfront.net", "code": ""},
+  {"num": 14, "name": "Love rummy", "url": "https://cloudfront.net", "code": "", "fallbackLogo": "logos/14-love-rummy.png"},
   {"num": 15, "name": "Joy rummy", "url": "https://joyrummy19.com", "code": "J5KMJ5GCZ2C"},
   {"num": 16, "name": "Jeet spin", "url": "https://jeetspin21.com", "code": "SYHTHH3JTEB"},
   {"num": 17, "name": "Jaiho win", "url": "https://jaihowin3.com", "code": "1XNGGQJKGMP"},
@@ -108,30 +108,54 @@ function initials(name) {
 }
 
 function logoSources(game) {
+  const list = [];
+  const brokenNums = new Set([1, 6, 7, 11, 14]);
+  const isBroken = brokenNums.has(game.num);
+
   try {
     const u = new URL(game.url);
     const origin = u.origin;
     const host = u.hostname;
-    if (host.includes('cloudfront.net')) return [];
     const rootDomain = host.replace(/^www\./, '');
-    const rootOrigin = u.protocol + '//' + rootDomain;
-    return [
-      origin + '/logo.png',
-      origin + '/apple-touch-icon.png',
-      origin + '/android-chrome-512x512.png',
-      origin + '/android-chrome-192x192.png',
-      origin + '/favicon-512x512.png',
-      origin + '/favicon.png',
-      rootOrigin + '/logo.png',
-      rootOrigin + '/apple-touch-icon.png',
-      'https://google.com' + encodeURIComponent(host) + '&sz=256',
-      'https://google.com' + encodeURIComponent(rootDomain) + '&sz=256',
-      'https://duckduckgo.com' + encodeURIComponent(host) + '.ico',
-      origin + '/favicon.ico'
-    ];
+    const rootOrigin = 'https://' + rootDomain;
+
+    if (isBroken) {
+      list.push(`logos/${game.slug}.png`);
+      if (game.fallbackLogo) list.push(game.fallbackLogo);
+      list.push(
+        rootOrigin + '/logo.png',
+        rootOrigin + '/img/logo.png',
+        rootOrigin + '/images/logo.png',
+        rootOrigin + '/apple-touch-icon.png',
+        origin + '/logo.png',
+        origin + '/apple-touch-icon.png',
+        origin + '/favicon.png',
+        `https://google.com{encodeURIComponent(host)}&sz=256`,
+        `https://google.com{encodeURIComponent(rootDomain)}&sz=256`,
+        `https://duckduckgo.com{encodeURIComponent(host)}.ico`,
+        rootOrigin + '/favicon.ico'
+      );
+    } else {
+      list.push(
+        origin + '/logo.png',
+        origin + '/apple-touch-icon.png',
+        origin + '/android-chrome-512x512.png',
+        origin + '/android-chrome-192x192.png',
+        origin + '/favicon-512x512.png',
+        origin + '/favicon.png',
+        rootOrigin + '/logo.png',
+        rootOrigin + '/apple-touch-icon.png',
+        `https://google.com{encodeURIComponent(host)}&sz=256`,
+        `https://google.com{encodeURIComponent(rootDomain)}&sz=256`,
+        `https://duckduckgo.com{encodeURIComponent(host)}.ico`,
+        origin + '/favicon.ico'
+      );
+    }
   } catch (e) {
-    return [];
+    if (game.fallbackLogo) list.push(game.fallbackLogo);
   }
+
+  return [...new Set(list)];
 }
 
 function tryLogo(img, index = 0) {
