@@ -9,7 +9,7 @@
 <meta name="robots" content="index,follow">
 <link rel="icon" type="image/png" href="logo.png">
 <style>
-:root{color-scheme:light;--neon:#39FF14;--ink:#0b1f0b;--muted:#1f441f;--line:rgba(11,31,11,.16);--dl:#16a34a;--dl-dark:#15803d}
+:root{color-scheme:light;--neon:#39FF14;--ink:#0b1f0b;--muted:#1f441f;--line:rgba(11,31,11,.16)}
 *{box-sizing:border-box}
 html{font-family:Arial,Helvetica,sans-serif;background:#eaffE6;color:var(--ink)}
 body{margin:0;background:linear-gradient(180deg,rgba(57,255,20,.26),rgba(57,255,20,.16));position:relative;min-height:100vh;overflow-x:hidden}
@@ -43,17 +43,19 @@ body{margin:0;background:linear-gradient(180deg,rgba(57,255,20,.26),rgba(57,255,
 .spec span{display:block;font-size:12px;color:var(--muted)}
 .spec strong{display:block;font-size:17px;margin-top:4px;color:var(--ink)}
 
-.cta-box{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 6px}
-.btn-download{display:inline-flex;align-items:center;justify-content:center;padding:14px 32px;border-radius:12px;font-weight:800;letter-spacing:.6px;text-decoration:none;border:0;cursor:pointer;font-size:16px;background:var(--dl);color:#fff;box-shadow:0 4px 14px rgba(22,163,74,.38);transition:transform .12s ease,background .15s ease}
-.btn-download:hover{background:var(--dl-dark)}
-.btn-download:active{transform:scale(.96)}
+.cta-box{display:flex;justify-content:center;margin:20px 0 10px}
+.dl-rim{display:inline-flex;width:100%;max-width:420px;padding:8px;border-radius:999px;background:linear-gradient(180deg,#b4b8bd 0%,#8c9197 48%,#6d7278 100%);border:2px solid #5c6166;box-shadow:0 8px 0 #4b5055,0 14px 24px rgba(0,0,0,.28),inset 0 2px 3px rgba(255,255,255,.75);transition:transform .1s ease,box-shadow .1s ease}
+.dl-rim:active{transform:translateY(5px);box-shadow:0 3px 0 #4b5055,0 6px 12px rgba(0,0,0,.24),inset 0 2px 3px rgba(255,255,255,.6)}
+.btn-download{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;width:100%;padding:20px 36px;border-radius:999px;font-weight:900;letter-spacing:1.6px;text-decoration:none;border:2px solid #f0fdf4;cursor:pointer;font-size:clamp(22px,5vw,30px);line-height:1;color:#fff;text-shadow:0 2px 4px rgba(5,46,22,.65);background:linear-gradient(180deg,#22c55e 0%,#16a34a 52%,#117a37 100%);box-shadow:inset 0 -6px 10px rgba(5,46,22,.42),inset 0 2px 4px rgba(255,255,255,.45)}
+.btn-download::before{content:"";position:absolute;top:3px;left:5%;right:5%;height:46%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.22) 100%);pointer-events:none}
+.btn-download span{position:relative;z-index:1}
 
 .section{margin-top:14px;padding:16px;border-radius:14px;background:rgba(255,255,255,.88);border:1px solid var(--line)}
 .section h2{margin:0 0 8px;font-size:18px;color:var(--ink)}
 .section p,.section li{color:#1f381f;font-size:14px;line-height:1.65}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .tag{background:#f1fbf0;border:1px solid rgba(22,163,74,.25);border-radius:999px;padding:6px 11px;font-size:12px;color:#143814}
-.note{font-size:12px;color:var(--muted);margin:6px 2px 0;font-weight:600}
+.note{font-size:12px;color:var(--muted);margin:8px 2px 0;text-align:center;font-weight:600}
 .privacy{margin:14px 0 22px;padding:14px 12px;border-radius:12px;background:rgba(255,255,255,.84);border:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.65}
 
 .coin-layer{position:fixed;inset:0;z-index:45;pointer-events:none;overflow:hidden}
@@ -176,7 +178,9 @@ document.getElementById('content').innerHTML = `
   </section>
 
   <div class="cta-box">
-    <a class="btn-download" href="${esc(safeUrl)}" target="_blank" rel="sponsored noopener noreferrer">DOWNLOAD</a>
+    <div class="dl-rim">
+      <a class="btn-download" href="${esc(safeUrl)}" target="_blank" rel="sponsored noopener noreferrer"><span>DOWNLOAD</span></a>
+    </div>
   </div>
   <p class="note">Note: Verify APK permissions, file hash, and current bonus terms on the destination page before installing.</p>
 
