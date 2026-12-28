@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://github.io
+Sitemap: https://yonogames62.github.io/yonogamesdownload/sitemap.xml
